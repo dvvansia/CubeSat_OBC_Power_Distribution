@@ -1,25 +1,27 @@
 # CubeSat OBC Power Distribution Unit (PDU)
 
 [![KiCAD](https://img.shields.io/badge/KiCAD-9.0-blue)](https://www.kicad.org)
-[![ERC](https://img.shields.io/badge/ERC-Passed-brightgreen)](./Hardware/CubeSat_PDU.kicad_sch/)
+[![ERC](https://img.shields.io/badge/ERC-Passed-brightgreen)](./Hardware/CubeSat_PDU/)
 [![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
 
-**Flight-grade power distribution system for 1U CubeSat On-Board Computer with 4 regulated rails, current telemetry, and comprehensive protection.**
+**Design-stage power distribution unit for a 1U CubeSat on-board computer, with 4 regulated rails, current telemetry and input protection.**
+
+> **Status:** educational schematic design. ERC is clean, but no PCB has been laid out or built, and the design is not tested, radiation tolerant or flight qualified.
+>
+> A newer, simpler PDU design is in [CubeSat-PDU-KiCad](https://github.com/dvvansia/CubeSat-PDU-KiCad).
 
 ---
 
-## 🚀 Quick Links
+## Quick Links
 
 | Document | Link |
 |----------|------|
 | **Full Documentation** | [Documentation/README.md](./Documentation/README.md) |
-| **KiCAD Schematic** | [Hardware/CubeSat_PDU.kicad_sch/](./Hardware/CubeSat_PDU.kicad_sch/) |
-| **Sheet PDFs** | [Results/](./Results/) |
-| **Project Specification** | [Documentation/Project_Specification.md](./Documentation/Project_Specification.md) |
+| **KiCAD Schematic** | [Hardware/CubeSat_PDU/](./Hardware/CubeSat_PDU/) |
 
 ---
 
-## 📋 System Overview
+## System Overview
 
 ### Input Power
 - **Source:** 2S Li-Ion Battery Pack
@@ -30,24 +32,24 @@
 
 | Rail | Voltage | Max Current | Load Type | Switched |
 |------|---------|-------------|-----------|----------|
-| `3V3_DIG` | 3.3V | 500 mA | MCU, digital logic | ✅ Yes |
-| `3V3_ANA` | 3.3V | 200 mA | Sensors, ADC refs | ✅ Yes |
-| `5V0_IO` | 5.0V | 300 mA | Peripherals, RF | ✅ Yes |
-| `3V3_MEM` | 3.3V | 100 mA | FRAM/EEPROM | ❌ Always-On |
+| `3V3_DIG` | 3.3V | 500 mA | MCU, digital logic | Yes |
+| `3V3_ANA` | 3.3V | 200 mA | Sensors, ADC refs | Yes |
+| `5V0_IO` | 5.0V | 300 mA | Peripherals, RF | Yes |
+| `3V3_MEM` | 3.3V | 100 mA | FRAM/EEPROM | Always-On |
 
 ### Key Features
 
-- ✅ **ERC Passed:** 0 Errors, 0 Warnings
-- ✅ **Hierarchical Design:** 8-sheet KiCAD schematic (Root + 7 sub-sheets)
-- ✅ **Current Telemetry:** INA199 high-side sensing on all 4 rails (G = 50 V/V)
-- ✅ **Voltage Monitoring:** Battery bus divider (0–10.56V measurable)
-- ✅ **Fail-Safe Control:** 100kΩ pull-downs ensure rails OFF during OBC reset
-- ✅ **Ideal Diode ORing:** LM5050-1 eliminates Schottky voltage drop
-- ✅ **Low-Noise Analog:** REF5033 precision reference for sensor/ADC isolation
+- **ERC Passed:** 0 Errors, 0 Warnings
+- **Hierarchical Design:** 8-sheet KiCAD schematic (Root + 7 sub-sheets)
+- **Current Telemetry:** INA199 high-side sensing on all 4 rails (G = 50 V/V)
+- **Voltage Monitoring:** Battery bus divider (0–10.56V measurable)
+- **Fail-Safe Control:** 100kΩ pull-downs ensure rails OFF during OBC reset
+- **Ideal Diode ORing:** LM5050-1 eliminates Schottky voltage drop
+- **Low-Noise Analog:** REF5033 precision reference for sensor/ADC isolation
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -82,39 +84,30 @@
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 CubeSat_OBC_Power_Distribution/
 ├── Documentation/
-│   ├── README.md              # Full engineering documentation
-│   └── Project_Specification.md
+│   └── README.md              # Full engineering documentation
 ├── Hardware/
-│   └── CubeSat_PDU.kicad_sch/
-│       ├── CubeSat_PDU.kicad_sch          # Root sheet
+│   └── CubeSat_PDU/
+│       ├── CubeSat_PDU.kicad_sch.kicad_pro   # KiCad project
+│       ├── CubeSat_PDU.kicad_sch.kicad_sch   # Root sheet
 │       ├── 01_Input_Protection.kicad_sch
 │       ├── 02_3V3_DIG_Regulator.kicad_sch
 │       ├── 03_3V3_ANA_Regulator.kicad_sch
 │       ├── 04_5V0_IO_Regulator.kicad_sch
 │       ├── 05_3V3_MEM_Regulator.kicad_sch
-│       ├── 06_Telemetry_Interface.kicad_sch
+│       ├── 6_Telemetry_Interface.kicad_sch
 │       └── 07_Control_Interface.kicad_sch
-├── Results/
-│   ├── Sheet_01.pdf  # Input Protection
-│   ├── Sheet_02.pdf  # 3V3_DIG
-│   ├── Sheet_03.pdf  # 3V3_ANA
-│   ├── Sheet_04.pdf  # 5V0_IO
-│   ├── Sheet_05.pdf  # 3V3_MEM
-│   ├── Sheet_06.pdf  # Telemetry
-│   ├── Sheet_07.pdf  # Control Interface
-│   └── All_Sheets.pdf  # Complete schematic
 ├── .gitignore
 └── README.md  # This file
 ```
 
 ---
 
-## 🔬 Telemetry Equations
+## Telemetry Equations
 
 ### Current Measurement (All Rails)
 
@@ -132,24 +125,23 @@ $$V_{BAT}\ (V) = 3.2 \times V_{MON}$$
 
 ---
 
-## 🧪 Verification Status
+## Verification Status
 
 | Milestone | Status |
 |-----------|--------|
-| Schematic Capture | ✅ Complete |
-| ERC (Electrical Rules Check) | ✅ Passed (0 Errors, 0 Warnings) |
-| Hierarchical Label Matching | ✅ Verified |
-| Component Footprints | ✅ Assigned |
-| PDF Exports (All 8 Sheets) | ✅ Generated |
-| Documentation | ✅ Complete |
-| PCB Layout | ⏳ Pending |
-| Gerber Generation | ⏳ Pending |
-| Prototype Assembly | ⏳ Pending |
-| Bench Validation | ⏳ Pending |
+| Schematic Capture | Complete |
+| ERC (Electrical Rules Check) | Passed (0 Errors, 0 Warnings) |
+| Hierarchical Label Matching | Verified |
+| Component Footprints | Assigned |
+| Documentation | Complete |
+| PCB Layout | Pending |
+| Gerber Generation | Pending |
+| Prototype Assembly | Pending |
+| Bench Validation | Pending |
 
 ---
 
-## 📦 BOM Summary
+## BOM Summary
 
 | Category | Count | Key Components |
 |----------|-------|----------------|
@@ -165,7 +157,7 @@ $$V_{BAT}\ (V) = 3.2 \times V_{MON}$$
 
 ---
 
-## 🛠️ How to Use
+## How to Use
 
 ### 1. Open in KiCAD
 
@@ -174,15 +166,15 @@ $$V_{BAT}\ (V) = 3.2 \times V_{MON}$$
 git clone https://github.com/dvvansia/CubeSat_OBC_Power_Distribution.git
 
 # Open project
-cd CubeSat_OBC_Power_Distribution/Hardware/CubeSat_PDU.kicad_sch/
-# Launch KiCAD → Open Project → CubeSat_PDU.kicad_sch.kicad_sch
+cd CubeSat_OBC_Power_Distribution/Hardware/CubeSat_PDU/
+# Launch KiCad → Open Project → CubeSat_PDU.kicad_sch.kicad_pro
 ```
 
 ### 2. Run ERC
 
 ```
 Schematic Editor → Tools → Electrical Rules Check
-Expected: 0 Errors, 0 Warnings ✓
+Expected: 0 Errors, 0 Warnings 
 ```
 
 ### 3. Review Documentation
@@ -197,13 +189,13 @@ See [Documentation/README.md](./Documentation/README.md) for:
 
 ---
 
-## 📄 License
+## License
 
-MIT License — Educational and research use.
+MIT License, see [LICENSE](./LICENSE). Educational and research use.
 
 ---
 
-## 👨‍💻 Author
+## ‍Author
 
 **Dhruvrajsinh Vansia**  
 MSc Space Sciences and Technologies, University of Bremen  
@@ -212,14 +204,15 @@ Location: Bremen, Germany
 
 ---
 
-## 🔗 Related Projects
+## Related Projects
 
 | Project | Description | Repository |
 |---------|-------------|------------|
-| Buck Converter LTSpice | 93% efficiency 12V→3.3V DC-DC | [View](https://github.com/dvvansia/buck_convertor_LTSpice) |
-| ADC Sensor Interface | Multi-channel telemetry (Proteus) | [View](https://github.com/dvvansia/adc_sensor_interface_proteus) |
+| Buck Converter LTspice | 92% efficient 12V→3.3V DC-DC (simulation) | [View](https://github.com/dvvansia/Buck-Converter-LTspice) |
+| ADC Sensor Interface | Multi-channel telemetry (Proteus) | [View](https://github.com/dvvansia/ADC_Sensor_Interface_Proteus) |
 | RF Link Budget Calculator | MATLAB Eb/N0, BER analysis | [View](https://github.com/dvvansia/RF_Link_Budget_Calculator) |
 | Satellite Sensor Node | KiCAD schematic design | [View](https://github.com/dvvansia/Satelliet_Sensor_Node) |
+| CubeSat PDU (newer design) | KiCad 9 schematic, diode-OR and LDO rails | [View](https://github.com/dvvansia/CubeSat-PDU-KiCad) |
 
 ---
 

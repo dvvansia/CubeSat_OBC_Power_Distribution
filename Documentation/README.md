@@ -10,7 +10,7 @@
 
 ### System Description
 
-The CubeSat On-Board Computer (OBC) Power Distribution Unit (PDU) is a flight-grade power management system designed for 1U nanosatellite missions. It provides four regulated voltage rails with comprehensive protection, current sensing, and telemetry feedback for safe power distribution to all satellite subsystems.
+The CubeSat On-Board Computer (OBC) Power Distribution Unit (PDU) is an educational, design-stage power management system for a 1U nanosatellite. It is not built, tested or flight qualified. It provides four regulated voltage rails with comprehensive protection, current sensing, and telemetry feedback for safe power distribution to all satellite subsystems.
 
 ### Key Specifications
 
